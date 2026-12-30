@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { isLocale, type Locale } from "@/app/i18n/config";
+import { isLocale, locales, type Locale } from "@/app/i18n/config";
+import { getDict } from "@/app/i18n/dict";
 import { StructuredData } from "@/app/components/seo/StructuredData";
+import { DocumentShell } from "@/app/components/DocumentShell";
 
 const getBaseUrl = () => {
   if (process.env.VERCEL_ENV === "production")
@@ -12,18 +14,9 @@ const getBaseUrl = () => {
   return "http://localhost:3000";
 };
 
-const metaByLocale: Record<Locale, { title: string; description: string }> = {
-  tr: {
-    title: "Abdullah Aşık | Profesyonel Kişisel Antrenör",
-    description:
-      "Online ve yüz yüze kişisel antrenman. Sana özel plan, net takip, sürdürülebilir sonuç.",
-  },
-  en: {
-    title: "Abdullah Aşık | Professional Personal Trainer",
-    description:
-      "Online and in-person personal training with personalized plans and sustainable results.",
-  },
-};
+export function generateStaticParams() {
+  return locales.map((locale) => ({ locale }));
+}
 
 export async function generateMetadata({
   params,
@@ -35,29 +28,35 @@ export async function generateMetadata({
   const locale = raw as Locale;
 
   const baseUrl = getBaseUrl();
-  const meta = metaByLocale[locale];
-
+  const dict = await getDict(locale);
   const ogImageUrl = `${baseUrl}/${locale}/opengraph-image`;
 
   return {
-    title: meta.title,
-    description: meta.description,
-
+    metadataBase: new URL(baseUrl),
+    title: {
+      default: dict.main.title,
+      template: "%s | Abdullah Aşık",
+    },
+    description: dict.main.description,
+    verification: {
+      google: "6cX3ARsZBfKRZL4gjX3gjLYK4CaQXkjAKR02euUO58s",
+    },
     alternates: {
       canonical: `${baseUrl}/${locale}`,
       languages: {
         "tr-TR": `${baseUrl}/tr`,
         "en-US": `${baseUrl}/en`,
+        "x-default": `${baseUrl}/tr`,
       },
     },
-
     openGraph: {
       type: "website",
       url: `${baseUrl}/${locale}`,
-      title: meta.title,
-      description: meta.description,
+      title: dict.main.title,
+      description: dict.main.description,
       siteName: "Abdullah Aşık",
       locale: locale === "tr" ? "tr_TR" : "en_US",
+      alternateLocale: locale === "tr" ? ["en_US"] : ["tr_TR"],
       images: [
         {
           url: ogImageUrl,
@@ -67,11 +66,10 @@ export async function generateMetadata({
         },
       ],
     },
-
     twitter: {
       card: "summary_large_image",
-      title: meta.title,
-      description: meta.description,
+      title: dict.main.title,
+      description: dict.main.description,
       images: [ogImageUrl],
     },
   };
@@ -89,9 +87,9 @@ export default async function LocaleLayout({
   const locale = raw as Locale;
 
   return (
-    <>
+    <DocumentShell locale={locale}>
       <StructuredData locale={locale} />
       {children}
-    </>
+    </DocumentShell>
   );
 }

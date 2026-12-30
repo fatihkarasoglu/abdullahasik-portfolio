@@ -1,18 +1,14 @@
+"use client";
+
 import Link from "next/link";
-import { headers } from "next/headers";
+import { usePathname } from "next/navigation";
 import { Container } from "@/app/components/ui/Container";
-import Track404Client from "./components/Track404Client";
+import Track404Client from "@/app/components/Track404Client";
 
-export const metadata = {
-  robots: {
-    index: false,
-    follow: false,
-  },
-};
-
-export default async function NotFound() {
-  const h = await headers();
-  const locale = h.get("x-locale") === "en" ? "en" : "tr";
+export function NotFoundContent() {
+  const pathname = usePathname();
+  const locale =
+    pathname === "/en" || pathname.startsWith("/en/") ? "en" : "tr";
 
   const t =
     locale === "tr"

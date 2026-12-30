@@ -1,4 +1,9 @@
 export type LocaleDict = {
+  main: {
+    title: string;
+    description: string;
+  };
+
   nav: {
     about: string;
     services: string;
@@ -16,6 +21,7 @@ export type LocaleDict = {
     sub: string;
     primary: string;
     secondary: string;
+    imageAlt: string;
   };
 
   plans: {
@@ -67,6 +73,7 @@ export type LocaleDict = {
     techniques: string[];
     educationTitle: string;
     education: { label: string; value: string }[];
+    imageAlt: string;
   };
 
   faq: {

@@ -11,6 +11,7 @@ import { Container } from "../ui/Container";
 import { Button } from "../ui/Button";
 import { Locale } from "@/app/i18n/config";
 import type { LocaleDict } from "@/app/i18n/types";
+import { getLocalizedPath } from "@/app/lib/services";
 
 export function Navbar({ locale, dict }: { locale: Locale; dict: LocaleDict }) {
   const router = useRouter();
@@ -37,16 +38,18 @@ export function Navbar({ locale, dict }: { locale: Locale; dict: LocaleDict }) {
 
   const goLocale = () => {
     const hash = typeof window !== "undefined" ? window.location.hash : "";
-    const parts = pathname.split("/");
-    parts[1] = otherLocale;
-    const nextPath = parts.join("/") + hash;
+    const nextPath = getLocalizedPath(pathname, otherLocale) + hash;
     router.push(nextPath);
   };
 
   const scrollTo = (id: string) => {
     setOpen(false);
     const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    router.push(`/${locale}#${id}`);
   };
 
   return (

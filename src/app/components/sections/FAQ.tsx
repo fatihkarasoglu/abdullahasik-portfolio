@@ -39,9 +39,11 @@ export function FAQ({ dict }: { dict: LocaleDict }) {
                 >
                   <button
                     type="button"
+                    id={`faq-trigger-${i}`}
                     onClick={() => setOpen(isOpen ? null : i)}
                     className="flex w-full items-center justify-between gap-4 text-left cursor-pointer"
                     aria-expanded={isOpen}
+                    aria-controls={`faq-panel-${i}`}
                   >
                     <h3 className="font-semibold">{item.q}</h3>
                     <span
@@ -55,11 +57,24 @@ export function FAQ({ dict }: { dict: LocaleDict }) {
                     </span>
                   </button>
 
-                  {isOpen && (
-                    <p className="mt-4 text-sm leading-relaxed text-[rgb(var(--muted-foreground))]">
-                      {item.a}
-                    </p>
-                  )}
+                  <div
+                    id={`faq-panel-${i}`}
+                    role="region"
+                    aria-labelledby={`faq-trigger-${i}`}
+                    aria-hidden={!isOpen}
+                    className={[
+                      "grid transition-[grid-template-rows,opacity] duration-200 ease-out",
+                      isOpen
+                        ? "grid-rows-[1fr] opacity-100"
+                        : "grid-rows-[0fr] opacity-0",
+                    ].join(" ")}
+                  >
+                    <div className="overflow-hidden">
+                      <p className="pt-4 text-sm leading-relaxed text-[rgb(var(--muted-foreground))]">
+                        {item.a}
+                      </p>
+                    </div>
+                  </div>
                 </Card>
               );
             })}

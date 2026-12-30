@@ -1,8 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import type { Locale } from "@/app/i18n/config";
 import type { LocaleDict } from "@/app/i18n/types";
+import { getServiceHref } from "@/app/lib/services";
 import { Container } from "../ui/Container";
 import { Button } from "../ui/Button";
 import Link from "next/link";
@@ -10,9 +12,14 @@ import Image from "next/image";
 import { useTheme } from "next-themes";
 
 export function Footer({ locale, dict }: { locale: Locale; dict: LocaleDict }) {
+  const router = useRouter();
   const scrollTo = (id: string) => {
     const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    router.push(`/${locale}#${id}`);
   };
   const { theme, resolvedTheme } = useTheme();
   const currentTheme = theme === "system" ? resolvedTheme : theme;
@@ -41,7 +48,7 @@ export function Footer({ locale, dict }: { locale: Locale; dict: LocaleDict }) {
                   }
                   alt="Abdullah Aşık Logo"
                   fill
-                  sizes="500px"
+                  sizes="96px"
                   className="object-contain p-1"
                 />
               </div>
@@ -89,6 +96,20 @@ export function Footer({ locale, dict }: { locale: Locale; dict: LocaleDict }) {
             >
               {dict.nav.contact}
             </button>
+            <Link
+              className="text-left hover:underline"
+              href={getServiceHref("adana-pt", locale)}
+            >
+              Adana Personal Trainer
+            </Link>
+            <Link
+              className="text-left hover:underline"
+              href={getServiceHref("online-coaching", locale)}
+            >
+              {locale === "tr"
+                ? "Online Fitness Koçluğu"
+                : "Online Fitness Coaching"}
+            </Link>
           </div>
 
           <div className="grid gap-3 text-sm">

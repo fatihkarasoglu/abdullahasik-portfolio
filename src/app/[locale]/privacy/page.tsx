@@ -38,6 +38,7 @@ export async function generateMetadata({
       languages: {
         "tr-TR": "/tr/privacy",
         "en-US": "/en/privacy",
+        "x-default": "/tr/privacy",
       },
     },
     openGraph: {

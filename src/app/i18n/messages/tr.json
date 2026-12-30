@@ -1,7 +1,7 @@
 {
   "main": {
-    "title": "Abdullah Aşık | Adana Personal Trainer & Online Koçluk",
-    "description": "Hedefine giden yol, doğru planla başlar. Sana özel program, net takip, sürdürülebilir sonuç. Bugün başla."
+    "title": "Abdullah Aşık | Adana Personal Trainer & Online Fitness Koçu",
+    "description": "Abdullah Aşık ile Adana MACFit'te yüz yüze personal training ve dünya genelinde bilimsel online fitness koçluğu. Sana özel program, net takip, sürdürülebilir sonuç."
   },
   "nav": {
     "about": "Hakkımda",
@@ -12,16 +12,17 @@
     "lang": "EN"
   },
   "hero": {
-    "role": "Adana Personal Trainer & Online Fitness Koçu",
+    "role": "Abdullah Aşık • Sertifikalı Kişisel Antrenör",
     "name": "Abdullah Aşık",
-    "headlineA": "Fiziksel sınırlarını aş,",
-    "headlineB": "hedeflerine bilimle ulaş.",
-    "sub": "Adana MACFit bünyesinde yüz yüze personal training veya dünyanın neresinde olursan ol profesyonel online koçluk ile kalıcı sonuçlar elde et.",
+    "headlineA": "Adana Personal Trainer",
+    "headlineB": "& Online Fitness Koçu.",
+    "sub": "Fiziksel sınırlarını aş, hedeflerine bilimle ulaş. Adana MACFit bünyesinde yüz yüze personal training veya dünyanın neresinde olursan ol profesyonel online koçluk ile kalıcı sonuçlar elde et.",
     "primary": "Hemen Başla",
-    "secondary": "Paketleri Gör"
+    "secondary": "Paketleri Gör",
+    "imageAlt": "Abdullah Aşık ile Adana'da birebir personal training antrenmanı"
   },
   "plans": {
-    "title": "Planını Seç",
+    "title": "Personal Training & Online Koçluk Paketleri",
     "subtitle": "Hedeflerine ve yaşam tempona uygun, net ve sürdürülebilir seçenekler.",
     "popular": "EN POPÜLER",
     "select": "Planı Seç"
@@ -59,7 +60,7 @@
   },
   "about": {
     "kicker": "HAKKIMDA",
-    "titleA": "Bilimsel Yaklaşım + Disiplin",
+    "titleA": "Abdullah Aşık ile Bilimsel Antrenman",
     "titleB": "Sürdürülebilir Sonuçlar.",
     "subtitle": "Hedefin ne olursa olsun; profesyonel bir fitness koçu olarak yanındayım. Doğru program, net takip ve sağlam alışkanlıklarla hedefine birlikte yürüyoruz.",
     "body": "2018 yılında Spor Yöneticiliği alanında başlayan akademik eğitimimi, 2019 yılından itibaren sahada profesyonel personal trainer olarak pratiğe döktüm. Kariyerim boyunca sadece anlık fiziksel değişimleri değil, bilimsel temellere dayalı kalıcı antrenman sistemlerini benimsedim. Bu vizyonla, NASM (National Academy of Sports Medicine) ve EREPS (European Register of Exercise Professionals) gibi uluslararası otorite kabul edilen kurumlardan sertifikasyonlarımı tamamladım.\n\n2021 yılından bu yana Adana MACFit (Mars Athletic) bünyesinde yüz yüze personal training hizmeti veriyor; aynı zamanda geliştirdiğim özel takip sistemiyle Türkiye'nin ve dünyanın dört bir yanındaki danışanlarıma online fitness koçluğu sağlıyorum. Bireylerin anatomisine, postürüne ve yaşam tarzlarına özel hazırladığım kişiselleştirilmiş programlarla sadece bedensel değil, mental olarak da en güçlü versiyonlarına ulaşmalarına rehberlik ediyorum. Amacım, sektörde ezbere dayalı değil, sürdürülebilir bir fark yaratmak.",
@@ -78,7 +79,8 @@
       },
       { "label": "NASM (Ulusal Spor Hekimliği Akademisi)", "value": "CPT" },
       { "label": "MAC Akademi", "value": "Eğitim" }
-    ]
+    ],
+    "imageAlt": "Personal trainer ve online fitness koçu Abdullah Aşık portresi"
   },
   "faq": {
     "titleA": "Sıkça Sorulan",

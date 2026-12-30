@@ -1,7 +1,7 @@
 {
   "main": {
-    "title": "Abdullah Aşık | Adana Personal Trainer & Online Coaching",
-    "description": "The path to your goal begins with the right plan. A personalized program, clear tracking, and sustainable results. Start today."
+    "title": "Abdullah Aşık | Adana Personal Trainer & Online Fitness Coach",
+    "description": "Science-based face-to-face personal training in Adana and online fitness coaching worldwide with Abdullah Aşık. Personalized plans and sustainable results."
   },
   "nav": {
     "about": "About",
@@ -12,16 +12,17 @@
     "lang": "TR"
   },
   "hero": {
-    "role": "Adana Personal Trainer & Online Fitness Coach",
+    "role": "Abdullah Aşık • Certified Personal Trainer",
     "name": "Abdullah Aşık",
-    "headlineA": "Break your physical limits,",
-    "headlineB": "achieve your goals with science.",
-    "sub": "Achieve lasting results with face-to-face personal training at Adana MACFit, or professional online coaching no matter where you are in the world.",
+    "headlineA": "Adana Personal Trainer",
+    "headlineB": "& Online Fitness Coach.",
+    "sub": "Break your physical limits, achieve your goals with science. Achieve lasting results with face-to-face personal training at Adana MACFit, or professional online coaching no matter where you are in the world.",
     "primary": "Start Today",
-    "secondary": "View Plans"
+    "secondary": "View Plans",
+    "imageAlt": "1-on-1 personal training session in Adana with Abdullah Aşık"
   },
   "plans": {
-    "title": "Choose Your Plan",
+    "title": "Personal Training & Online Coaching Plans",
     "subtitle": "Flexible options built around your schedule and commitment.",
     "popular": "MOST POPULAR",
     "select": "Select Plan"
@@ -59,7 +60,7 @@
   },
   "about": {
     "kicker": "ABOUT ME",
-    "titleA": "Scientific Approach + Discipline",
+    "titleA": "Science-Based Training with Abdullah Aşık",
     "titleB": "Sustainable Results.",
     "subtitle": "No matter your goal, I am by your side as a professional fitness coach. We walk towards your target together with the right program, precise tracking, and solid habits.",
     "body": "My academic journey in Sports Management began in 2018, and by 2019, I put this knowledge into practice on the field as a professional personal trainer. Throughout my career, I have embraced not just temporary physical changes, but permanent, science-based training systems. With this vision, I completed my certifications from internationally recognized authorities such as NASM (National Academy of Sports Medicine) and EREPS (European Register of Exercise Professionals).\n\nSince 2021, I have been providing face-to-face personal training at Adana MACFit (Mars Athletic); simultaneously, I offer online fitness coaching to clients across Turkey and around the globe through my custom tracking system. With personalized programs tailored to individual anatomy, posture, and lifestyle, I guide my clients to reach their strongest versions—not just physically, but mentally as well. My goal is to create a sustainable difference in the industry, free from cookie-cutter methods.",
@@ -78,7 +79,8 @@
       },
       { "label": "NASM (National Academy of Sports Medicine)", "value": "CPT" },
       { "label": "MAC Academy", "value": "Training" }
-    ]
+    ],
+    "imageAlt": "Portrait of personal trainer and online fitness coach Abdullah Aşık"
   },
   "faq": {
     "titleA": "Frequently Asked",

@@ -1,8 +1,8 @@
-import type { Metadata } from "next";
-import "./globals.css";
+import "@/app/globals.css";
 import { ThemeProvider } from "next-themes";
 import { Inter, Manrope, Space_Grotesk, DM_Sans } from "next/font/google";
 import { GoogleAnalytics } from "@next/third-parties/google";
+import type { Locale } from "@/app/i18n/config";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -27,45 +27,17 @@ const dmSans = DM_Sans({
   weight: ["500", "700"],
 });
 
-export const metadata: Metadata = {
-  metadataBase: new URL("https://www.abdullahasik.com"),
-  title: {
-    default: "Abdullah Aşık | Adana Personal Trainer & Online Fitness Koçu",
-    template: "%s | Abdullah Aşık",
-  },
-  description:
-    "Adana MACFit'te yüz yüze personal training veya dünyanın her yerine profesyonel online fitness koçluğu. Sürdürülebilir sonuçlar için hemen başla.",
-  verification: {
-    google: "6cX3ARsZBfKRZL4gjX3gjLYK4CaQXkjAKR02euUO58s",
-  },
-  alternates: {
-    canonical: "/",
-    languages: {
-      tr: "/tr",
-      en: "/en",
-    },
-  },
-  openGraph: {
-    title: "Abdullah Aşık | Profesyonel Fitness Koçu",
-    description:
-      "Hedeflerine bilimle ulaş. Sana özel antrenman ve beslenme stratejileri.",
-    url: "https://www.abdullahasik.com",
-    siteName: "Abdullah Aşık Fitness",
-    locale: "tr_TR",
-    alternateLocale: ["en_US"],
-    type: "website",
-  },
-};
-
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 
-export default function RootLayout({
+export function DocumentShell({
+  locale,
   children,
 }: {
+  locale: Locale;
   children: React.ReactNode;
 }) {
   return (
-    <html suppressHydrationWarning lang="tr">
+    <html suppressHydrationWarning lang={locale}>
       <body
         className={`
     ${inter.variable}

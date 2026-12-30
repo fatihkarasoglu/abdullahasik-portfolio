@@ -31,12 +31,9 @@ export function Hero({ dict }: { dict: LocaleDict }) {
             <p className="text-sm font-semibold text-[rgb(var(--muted-foreground))]">
               {dict.hero.role}
             </p>
-            <p className="mt-2 text-base font-semibold text-[rgb(var(--muted-foreground))]">
-              {dict.hero.name}
-            </p>
 
             <h1 className="mt-3 text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
-              <span className="block">{dict.hero.headlineA}</span>
+              <span className="block">{dict.hero.headlineA}</span>{" "}
               <span className="block text-[rgb(var(--primary))]">
                 {dict.hero.headlineB}
               </span>
@@ -80,7 +77,7 @@ export function Hero({ dict }: { dict: LocaleDict }) {
               />
               <Image
                 src="/hero-1.png"
-                alt="Personal training session"
+                alt={dict.hero.imageAlt}
                 width={1200}
                 height={900}
                 className="h-auto w-full object-cover saturate-[1.05] contrast-[1.02]"

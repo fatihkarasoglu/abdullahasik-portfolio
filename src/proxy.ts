@@ -36,7 +36,7 @@ export function proxy(req: NextRequest) {
   url.pathname =
     pathname === "/" ? `/${DEFAULT_LOCALE}` : `/${DEFAULT_LOCALE}${pathname}`;
 
-  const res = NextResponse.redirect(url, 307);
+  const res = NextResponse.redirect(url, 308);
   res.headers.set("x-locale", DEFAULT_LOCALE);
 
   return res;

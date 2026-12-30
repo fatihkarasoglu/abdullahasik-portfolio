@@ -28,7 +28,7 @@ export function About({ dict }: { dict: LocaleDict }) {
             </p>
 
             <h2 className="mt-3 text-4xl font-extrabold tracking-tight sm:text-5xl">
-              <span className="block">{dict.about.titleA}</span>
+              <span className="block">{dict.about.titleA}</span>{" "}
               <span className="block text-[rgb(var(--primary))]">
                 {dict.about.titleB}
               </span>
@@ -87,7 +87,7 @@ export function About({ dict }: { dict: LocaleDict }) {
               />
               <Image
                 src="/about-1.png"
-                alt="Trainer portrait"
+                alt={dict.about.imageAlt}
                 width={1200}
                 height={900}
                 draggable={false}
