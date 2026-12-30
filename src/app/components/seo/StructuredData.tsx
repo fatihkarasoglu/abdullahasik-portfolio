@@ -46,20 +46,11 @@ export function StructuredData({ locale }: Props) {
         streetAddress: "Optimum AVM, MACFit",
       },
     },
-    areaServed: [
-      {
-        "@type": "City",
-        name: "Adana",
-      },
-      {
-        "@type": "Country",
-        name: "TR",
-      },
-    ],
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "customer support",
       telephone: "+905527787737",
+      areaServed: ["TR"],
       availableLanguage: ["Turkish", "English"],
     },
     hasOfferCatalog: {
@@ -94,6 +85,13 @@ export function StructuredData({ locale }: Props) {
               ? "Dünya genelinde kişiselleştirilmiş antrenman planı, düzenli takip ve sürekli iletişim desteği."
               : "Personalized training programming, regular progress tracking, and continuous coaching support worldwide.",
             serviceType: "Online Fitness Coaching",
+            areaServed: [
+              {
+                "@type": "Country",
+                name: "TR",
+              },
+              "Worldwide",
+            ],
           },
         },
       ],
